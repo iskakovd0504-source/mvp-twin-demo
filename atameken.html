@@ -59,7 +59,7 @@
       z-index: 0;
     }
 
-    /* Native 3D Stage from bimtwin.kz (active on Slide 1) */
+    /* Native 3D Stage from bimtwin.kz */
     #stage {
       position: fixed;
       inset: 0;
@@ -71,39 +71,98 @@
       opacity: 1;
     }
     body.stage-hidden #stage { opacity: 0; }
+    body.stage-subtle #stage { opacity: 0.22; }
 
     .hero-veil {
       position: fixed;
       inset: 0;
-      background: linear-gradient(90deg, rgba(242, 238, 230, 0.96) 0%, rgba(242, 238, 230, 0.84) 46%, rgba(242, 238, 230, 0.08) 100%);
+      background: linear-gradient(90deg, rgba(242, 238, 230, 0.96) 0%, rgba(242, 238, 230, 0.85) 45%, rgba(242, 238, 230, 0.03) 100%);
       z-index: 0;
       pointer-events: none;
       transition: opacity 0.4s ease, background 0.4s ease;
     }
     body.stage-dark .hero-veil {
-      background: linear-gradient(90deg, rgba(7, 11, 16, 0.93) 0%, rgba(7, 11, 16, 0.75) 46%, rgba(7, 11, 16, 0.05) 100%);
+      background: linear-gradient(90deg, rgba(7, 11, 16, 0.93) 0%, rgba(7, 11, 16, 0.72) 45%, rgba(7, 11, 16, 0.04) 100%);
     }
-    body.stage-hidden .hero-veil { opacity: 0; }
+    body.stage-hidden .hero-veil,
+    body.stage-subtle .hero-veil { opacity: 0; }
 
-    body.stage-dark .slide[data-slide="1"] { color: var(--paper); }
-    body.stage-dark .slide[data-slide="1"] h1,
-    body.stage-dark .slide[data-slide="1"] .slide-foot { color: var(--paper); }
-    body.stage-dark .slide[data-slide="1"] .lede { color: #cbd5e1; }
-    body.stage-dark .slide[data-slide="1"] .stage-panel {
+    body.stage-dark .slide.is-active { color: var(--paper); }
+    body.stage-dark .slide.is-active h1,
+    body.stage-dark .slide.is-active h2,
+    body.stage-dark .slide.is-active .slide-foot { color: var(--paper); }
+    body.stage-dark .slide.is-active .lede { color: #cbd5e1; }
+    body.stage-dark .slide.is-active .hero-brand__word { color: var(--paper); }
+    body.stage-dark .slide.is-active .hero-brand__mark { border-color: var(--paper); }
+    body.stage-dark .slide.is-active .hero-brand__mark::before,
+    body.stage-dark .slide.is-active .hero-brand__mark::after { background: rgba(242, 238, 230, 0.45); }
+    body.stage-dark .slide.is-active .stage-panel {
       background: rgba(14, 20, 29, 0.9);
       border-color: rgba(143, 231, 255, 0.35);
       color: var(--paper);
     }
-    body.stage-dark .slide[data-slide="1"] .layer-btn {
+    body.stage-dark .slide.is-active .layer-btn {
       background: rgba(255, 255, 255, 0.07);
       color: var(--paper);
       border-color: rgba(255, 255, 255, 0.2);
     }
-    body.stage-dark .slide[data-slide="1"] .pill {
+    body.stage-dark .slide.is-active .pill {
       background: rgba(14, 20, 29, 0.85);
       border-color: rgba(143, 231, 255, 0.35);
       color: var(--paper);
     }
+
+    /* Prominent Hero Brand Mark on Slide 1 */
+    .hero-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+      padding: 8px 16px 8px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line-strong);
+      backdrop-filter: blur(8px);
+    }
+    body.stage-dark .hero-brand {
+      background: rgba(14, 20, 29, 0.78);
+      border-color: rgba(143, 231, 255, 0.3);
+    }
+    .hero-brand__mark {
+      position: relative;
+      width: 30px;
+      height: 30px;
+      border: 1.5px solid var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 30px;
+    }
+    .hero-brand__mark::before {
+      content: "";
+      position: absolute;
+      left: 50%; top: 0; bottom: 0; width: 1px;
+      background: rgba(17, 18, 20, 0.35);
+    }
+    .hero-brand__mark::after {
+      content: "";
+      position: absolute;
+      top: 50%; left: 0; right: 0; height: 1px;
+      background: rgba(17, 18, 20, 0.35);
+    }
+    .hero-brand__mark i {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent);
+      z-index: 1;
+    }
+    .hero-brand__word {
+      font-size: clamp(22px, 2.3vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .hero-brand__word span { color: var(--accent); }
 
     /* Top Bar */
     .topbar {
@@ -204,7 +263,7 @@
     .slide {
       position: absolute;
       inset: 0;
-      padding: clamp(24px, 3.6vw, 56px) clamp(28px, 5.5vw, 88px);
+      padding: clamp(22px, 3.2vw, 48px) clamp(26px, 5vw, 80px);
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -216,7 +275,7 @@
     }
     .slide.is-active { opacity: 1; pointer-events: auto; transform: translateY(0); }
 
-    .slide__inner { width: 100%; max-width: 1320px; margin: 0 auto; }
+    .slide__inner { width: 100%; max-width: 1340px; margin: 0 auto; }
 
     /* Editorial Typography */
     .eyebrow {
@@ -226,7 +285,7 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -245,8 +304,8 @@
       line-height: 1.07;
       color: var(--ink);
     }
-    h1 { font-size: clamp(32px, 4vw, 52px); margin-bottom: 16px; }
-    h2 { font-size: clamp(28px, 3.5vw, 46px); margin-bottom: 22px; }
+    h1 { font-size: clamp(30px, 3.7vw, 48px); margin-bottom: 14px; }
+    h2 { font-size: clamp(26px, 3.3vw, 44px); margin-bottom: 20px; }
 
     .em {
       font-family: var(--font-display);
@@ -257,16 +316,16 @@
     }
 
     .lede {
-      font-size: clamp(16px, 1.45vw, 20px);
+      font-size: clamp(15.5px, 1.4vw, 19px);
       color: var(--muted);
       line-height: 1.5;
       max-width: 52ch;
     }
 
-    /* Interactive 3D Stage Controls on Slide 1 */
+    /* Interactive 3D Stage Controls */
     .stage-panel {
-      margin-top: 22px;
-      background: rgba(255, 255, 255, 0.9);
+      margin-top: 18px;
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(10px);
       border: 1px solid var(--line-strong);
       border-radius: 12px;
@@ -299,24 +358,25 @@
     .layer-btn.is-on { border-color: var(--bim); background: var(--bim-soft); font-weight: 700; }
 
     /* Grids */
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(22px, 3.5vw, 48px); align-items: stretch; }
-    .grid-visual { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: clamp(24px, 3.8vw, 52px); align-items: center; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 12px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3.2vw, 42px); align-items: stretch; }
+    .grid-visual { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: clamp(22px, 3.5vw, 48px); align-items: center; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 12px; }
     .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
 
     /* Clean Executive Cards */
     .card {
-      background: var(--card);
+      background: rgba(255, 255, 255, 0.95);
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 24px 26px;
+      padding: 22px 24px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      box-shadow: 0 10px 30px rgba(17, 18, 20, 0.04);
+      gap: 9px;
+      box-shadow: 0 10px 30px rgba(17, 18, 20, 0.05);
+      color: var(--ink);
     }
-    .card--accent { border-color: var(--accent); background: linear-gradient(155deg, rgba(184, 92, 56, 0.07), #ffffff); }
-    .card--bim { border-color: var(--bim); background: linear-gradient(155deg, rgba(3, 105, 161, 0.06), #ffffff); }
+    .card--accent { border-color: var(--accent); background: linear-gradient(155deg, rgba(184, 92, 56, 0.07), rgba(255, 255, 255, 0.97)); }
+    .card--bim { border-color: var(--bim); background: linear-gradient(155deg, rgba(3, 105, 161, 0.06), rgba(255, 255, 255, 0.97)); }
 
     .card__num {
       font-family: var(--font-mono);
@@ -326,12 +386,12 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
-    .card h3 { font-size: 20px; font-weight: 700; color: var(--ink); line-height: 1.25; }
-    .card p { font-size: 15px; color: var(--muted); line-height: 1.48; }
+    .card h3 { font-size: 19px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+    .card p { font-size: 14.5px; color: var(--muted); line-height: 1.48; }
 
     .big-stat {
       font-family: var(--font-mono);
-      font-size: clamp(28px, 3vw, 42px);
+      font-size: clamp(26px, 2.8vw, 38px);
       font-weight: 700;
       color: var(--ink);
       line-height: 1.05;
@@ -339,13 +399,13 @@
     .card--accent .big-stat { color: var(--accent); }
     .card--bim .big-stat { color: var(--bim); }
 
-    /* Photo Frame (Photorealistic Renders) */
+    /* Photo Frame */
     .photo-frame {
       border-radius: 14px;
       overflow: hidden;
       border: 1px solid var(--line-strong);
       background: var(--card);
-      box-shadow: 0 20px 54px rgba(17, 18, 20, 0.12);
+      box-shadow: 0 18px 46px rgba(17, 18, 20, 0.12);
     }
     .photo-frame img {
       display: block;
@@ -355,9 +415,9 @@
       object-fit: cover;
     }
     .photo-frame__cap {
-      padding: 10px 16px;
+      padding: 9px 14px;
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--muted);
       border-top: 1px solid var(--line);
       display: flex;
@@ -366,57 +426,45 @@
     }
     .photo-frame__cap b { color: var(--ink); }
 
-    /* Timeline Roadmap (Clean Swiss Architecture) */
-    .timeline {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-      margin-top: 14px;
-    }
+    /* Timeline Roadmap */
+    .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 12px; }
     .t-step {
-      background: var(--card);
+      background: rgba(255, 255, 255, 0.95);
       border: 1px solid var(--line-strong);
       border-top: 4px solid var(--ink);
       border-radius: 12px;
-      padding: 24px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      box-shadow: 0 10px 28px rgba(17, 18, 20, 0.04);
+      gap: 9px;
+      box-shadow: 0 10px 28px rgba(17, 18, 20, 0.05);
     }
     .t-step--2028 { border-top-color: var(--accent); }
     .t-step--2029 { border-top-color: var(--bim); }
-    .t-date {
-      font-family: var(--font-mono);
-      font-size: 26px;
-      font-weight: 700;
-      color: var(--ink);
-    }
+    .t-date { font-family: var(--font-mono); font-size: 26px; font-weight: 700; color: var(--ink); }
     .t-step--2028 .t-date { color: var(--accent); }
     .t-step--2029 .t-date { color: var(--bim); }
-    .t-tag {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      color: var(--muted);
-      letter-spacing: 0.06em;
-    }
+    .t-tag { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; color: var(--muted); letter-spacing: 0.06em; }
 
-    /* Danil Only Card */
-    .danil-wrap {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 36px;
-      align-items: center;
-      background: var(--card);
+    /* Danil Card (Left column with Live 3D Building on Right) */
+    .danil-card {
+      background: rgba(255, 255, 255, 0.96);
       border: 1px solid var(--line-strong);
       border-radius: 16px;
-      padding: 32px 36px;
-      box-shadow: 0 18px 44px rgba(17, 18, 20, 0.06);
+      padding: 28px 30px;
+      box-shadow: 0 18px 44px rgba(17, 18, 20, 0.08);
+      max-width: 670px;
+    }
+    .danil-head {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      margin-bottom: 16px;
     }
     .danil-photo {
-      width: 210px;
-      height: 210px;
+      width: 138px;
+      height: 138px;
+      flex: 0 0 138px;
       border-radius: 50%;
       overflow: hidden;
       border: 4px solid var(--ink);
@@ -424,17 +472,52 @@
     }
     .danil-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .stage-3d-tag {
+      position: fixed;
+      right: 36px;
+      bottom: 24px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      z-index: 2;
+      pointer-events: none;
+      display: none;
+    }
+    body.show-3d-tag .stage-3d-tag { display: block; }
+    body.stage-dark .stage-3d-tag {
+      background: rgba(14, 20, 29, 0.88);
+      border-color: rgba(143, 231, 255, 0.35);
+      color: var(--bim-cyan);
+    }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
     .pill {
       font-family: var(--font-mono);
-      font-size: 12.5px;
-      padding: 7px 13px;
+      font-size: 12px;
+      padding: 6px 11px;
       border-radius: 6px;
       background: var(--paper);
       border: 1px solid var(--line-strong);
       color: var(--ink);
     }
     .pill b { color: var(--accent); }
+
+    /* Slide 7 Dual Visual Layout */
+    .cases-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .dual-visuals {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
 
     /* QR Grid */
     .qr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 24px; }
@@ -463,7 +546,7 @@
     .qr-meta p { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
     .qr-meta a { font-family: var(--font-mono); font-size: 14px; color: var(--bim); text-decoration: none; font-weight: 700; }
 
-    /* Drawers: Speaker Notes & Glossary */
+    /* Drawers */
     .drawer {
       position: fixed;
       left: 24px; right: 24px; bottom: 18px;
@@ -492,7 +575,7 @@
     .gloss-item b { color: var(--bim-cyan); font-family: var(--font-mono); }
 
     .slide-foot {
-      margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--line);
+      margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--line);
       display: flex; justify-content: space-between; align-items: center;
       font-family: var(--font-mono); font-size: 11px; color: var(--muted);
     }
@@ -504,7 +587,7 @@
         background: #f2eee6 !important; color: #111214 !important;
         -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
       }
-      .topbar, .progress, .drawer, #stage, .hero-veil, .stage-panel { display: none !important; }
+      .topbar, .progress, .drawer, #stage, .hero-veil, .stage-panel, .stage-3d-tag { display: none !important; }
       .deck { height: auto; margin-top: 0; overflow: visible; }
       .slide {
         position: relative !important; opacity: 1 !important; transform: none !important;
@@ -515,15 +598,16 @@
     }
 
     @media (max-width: 960px) {
-      .grid-2, .grid-visual, .grid-3, .grid-4, .timeline, .danil-wrap, .qr-grid, .gloss-grid {
+      .grid-2, .grid-visual, .grid-3, .grid-4, .timeline, .cases-layout, .dual-visuals, .qr-grid, .gloss-grid {
         grid-template-columns: 1fr;
       }
       .slide { justify-content: flex-start; padding-top: 22px; padding-bottom: 40px; }
       .topbar { height: auto; padding: 10px 14px; }
       .progress { display: none; }
       .deck { height: calc(100vh - 96px); margin-top: 96px; }
-      .danil-wrap, .qr-box { text-align: center; justify-items: center; }
+      .danil-head, .qr-box { flex-direction: column; text-align: center; }
       .hero-veil { background: rgba(242, 238, 230, 0.9); }
+      .stage-3d-tag { display: none !important; }
     }
   </style>
 </head>
@@ -532,6 +616,7 @@
   <div class="bg-grid" aria-hidden="true"></div>
   <canvas id="stage" aria-hidden="true"></canvas>
   <div class="hero-veil" aria-hidden="true"></div>
+  <div class="stage-3d-tag" id="stage3dTag">3D-модель здания · Autodesk Revit / BIM</div>
 
   <header class="topbar">
     <a class="brand" href="https://bimtwin.kz/" target="_blank" rel="noopener">
@@ -556,10 +641,15 @@
 
   <main class="deck" id="deck">
 
-    <!-- SLIDE 01: EXECUTIVE HERO + LIVE 3D BIM SCANNER -->
+    <!-- SLIDE 01: LIGHT HERO + PROMINENT BIMTWIN.KZ BRAND + 0% DAYLIGHT 3D TOWER -->
     <section class="slide is-active" data-slide="1">
       <div class="slide__inner">
-        <div style="max-width: 640px;">
+        <div style="max-width: 630px;">
+          <div class="hero-brand">
+            <span class="hero-brand__mark" aria-hidden="true"><i></i></span>
+            <span class="hero-brand__word">BIMTWIN<span>.KZ</span></span>
+          </div>
+
           <div class="eyebrow">НПП «Атамекен» · Инжиниринг и цифровое моделирование</div>
           <h1>
             Цифровые BIM-модели для <span class="em">застройщиков и девелоперов.</span>
@@ -576,9 +666,9 @@
           <div class="stage-panel">
             <div class="stage-panel__row">
               <span>Интерактивный 3D-разрез здания</span>
-              <b id="scanPctLabel" style="color:var(--accent);">42% · Срез BIM</b>
+              <b id="scanPctLabel" style="color:var(--accent);">0% · Фасад (Архитектура)</b>
             </div>
-            <input class="stage-range" id="stageSlider" type="range" min="0" max="100" value="42" aria-label="Срез 3D BIM-модели" />
+            <input class="stage-range" id="stageSlider" type="range" min="0" max="100" value="0" aria-label="Срез 3D BIM-модели" />
             <div class="layer-pills">
               <button class="layer-btn is-on" data-stage-layer="ar" type="button">Архитектура</button>
               <button class="layer-btn is-on" data-stage-layer="kr" type="button">Конструктив</button>
@@ -589,7 +679,7 @@
           </div>
         </div>
 
-        <div class="slide-foot" style="max-width: 640px;">
+        <div class="slide-foot" style="max-width: 630px;">
           <span>Дмитрий Искаков · Основатель BIMTWIN.KZ</span>
           <span>ИП Искаков Д.Р. · Казахстан</span>
         </div>
@@ -627,7 +717,7 @@
       </div>
     </section>
 
-    <!-- SLIDE 03: ROADMAP 2027/2028 -> 2029 -> 2030 (CLEAN TYPOGRAPHIC TIMELINE) -->
+    <!-- SLIDE 03: ROADMAP 2027/2028 -> 2029 -> 2030 -->
     <section class="slide" data-slide="3">
       <div class="slide__inner">
         <div class="eyebrow">03 / Дорожная карта государства</div>
@@ -697,89 +787,108 @@
       </div>
     </section>
 
-    <!-- SLIDE 05: PRODUCTION WORKFLOW (NO HYPE, PURE B2B) -->
+    <!-- SLIDE 05: PRODUCTION WORKFLOW + LIVE 3D BIM CUTAWAY (72%) -->
     <section class="slide" data-slide="5">
       <div class="slide__inner">
-        <div class="eyebrow">05 / Формат сотрудничества</div>
-        <h2>Не лезем в стройку. <span class="em">Работаем как внешний BIM-цех.</span></h2>
+        <div style="max-width: 620px;">
+          <div class="eyebrow">05 / Формат сотрудничества</div>
+          <h2>Не лезем в стройку. <span class="em">Внешний BIM-цех.</span></h2>
 
-        <div class="grid-2">
-          <div class="card">
-            <span class="card__num">Границы ответственности</span>
-            <h3>Чёткое разделение ролей</h3>
-            <p>Мы не выполняем строительно-монтажные работы и не подменяем вашего главного инженера проекта.</p>
-            <p>Вы сохраняете полный контроль над площадкой, а мы закрываем цифровой выпуск моделей под ваш штамп.</p>
-          </div>
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="card">
+              <span class="card__num">Границы ответственности</span>
+              <h3>Чёткое разделение ролей</h3>
+              <p>Мы не выполняем строительно-монтажные работы и не подменяем вашего главного инженера проекта. Работаем под ваш штамп и лицензию.</p>
+            </div>
 
-          <div class="card card--bim">
-            <span class="card__num">Как ускоряем выпуск моделей</span>
-            <h3>Технологический конвейер</h3>
-            <p>Берём плоские чертежи (DWG, PDF) и собираем все разделы — архитектуру, конструктив, инженерные сети, котельные и генплан.</p>
-            <p>Собственные параметрические библиотеки и автоматизация кратно ускоряют рутинную сборку без потери инженерной точности.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 06: ONLY DANIL SOLOVYOV (REAL PHOTO FROM ICAREUM.IO) -->
-    <section class="slide" data-slide="6">
-      <div class="slide__inner">
-        <div class="eyebrow">06 / Технологическое ядро</div>
-        <h2>За стандартами модели стоит <span class="em">20-летняя практика.</span></h2>
-
-        <div class="danil-wrap">
-          <div class="danil-photo">
-            <img src="assets/pitch/danil.webp" alt="Данил Соловьёв — архитектор, преподаватель Autodesk Revit" />
-          </div>
-
-          <div>
-            <span class="card__num">Ведущий архитектор и разработчик инструментов · icareum.io</span>
-            <h3 style="font-size: 30px; margin: 6px 0 10px;">Данил Соловьёв</h3>
-            <p style="font-size: 15.5px; color: var(--muted); line-height: 1.55; max-width: 62ch;">
-              Архитектор в поколении и разработчик автоматизации. Начинал в Астане 8 лет назад на встречах с местными проектировщиками; сейчас работает из Аргентины. В Казахстане проекты, договоры и конфиденциальность ведёт Дмитрий Искаков.
-            </p>
-            <div class="pill-row">
-              <div class="pill"><b>В 15 лет</b> — старт преподавания 3ds Max</div>
-              <div class="pill"><b>17 лет</b> преподаёт Autodesk Revit</div>
-              <div class="pill"><b>20+</b> архитекторов и дизайнеров (icareum.io)</div>
+            <div class="card card--bim">
+              <span class="card__num">Конвейер сборки</span>
+              <h3>От чертежей DWG/PDF — к полной 3D-модели</h3>
+              <p>Собираем архитектуру, несущий каркас, инженерные сети, котельные и генплан. Собственные библиотеки узлов и автоматизация кратно ускоряют выпуск моделей без потери точности.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 07: INTERNATIONAL SCALE + PHOTOREALISTIC MASTERPLAN RENDER -->
+    <!-- SLIDE 06: ONLY DANIL + EXACT HISTORY + LIVE 3D DAYLIGHT TOWER ON RIGHT -->
+    <section class="slide" data-slide="6">
+      <div class="slide__inner">
+        <div style="max-width: 660px;">
+          <div class="eyebrow">06 / Технологическое ядро</div>
+          <h2>За стандартами модели стоит <span class="em">20-летняя практика.</span></h2>
+
+          <div class="danil-card">
+            <div class="danil-head">
+              <div class="danil-photo">
+                <img src="assets/pitch/danil.webp" alt="Данил Соловьёв — архитектор, преподаватель Autodesk Revit" />
+              </div>
+              <div>
+                <span class="card__num">Ведущий архитектор · разработчик · icareum.io</span>
+                <h3 style="font-size: 28px; margin: 4px 0;">Данил Соловьёв</h3>
+                <p style="font-size: 14px; color: var(--muted);">Архитектор в поколении · Сейчас работает из Аргентины</p>
+              </div>
+            </div>
+
+            <p style="font-size: 14.8px; color: var(--ink); line-height: 1.55;">
+              <b>8 лет назад мы уже привозили эту технологию в Казахстан:</b> целый год проводили конференции и встречи с местными проектировщиками и дизайнерами, предлагая 3D-визуализацию строительных объектов на ранней стадии — ещё когда на рынке это было инновацией.
+            </p>
+            <p style="font-size: 14.5px; color: var(--muted); line-height: 1.5; margin-top: 8px;">
+              В Казахстане проекты, договоры и конфиденциальность ведёт <b>Дмитрий Искаков</b> (ИП Искаков Д.Р.).
+            </p>
+
+            <div class="pill-row">
+              <div class="pill"><b>В 15 лет</b> — старт преподавания 3ds Max</div>
+              <div class="pill"><b>17 лет</b> преподаёт Autodesk Revit</div>
+              <div class="pill"><b>20+</b> архитекторов (icareum.io)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 07: INTERNATIONAL SCALE (PATAGONIA + THE ARK + CANADA HIGH-RISE TOWERS + BALI) -->
     <section class="slide" data-slide="7">
       <div class="slide__inner">
         <div class="eyebrow">07 / Международный масштаб (открытые кейсы)</div>
-        <h2>Опыт оцифровки <span class="em">городов, кампусов и территорий.</span></h2>
+        <h2>От высотных жилых зданий до <span class="em">городов и территорий.</span></h2>
 
-        <div class="grid-visual">
-          <div class="photo-frame">
-            <img src="assets/pitch/masterplan-pro.jpg" alt="Цифровой мастер-план прибрежного города в Патагонии" />
-            <div class="photo-frame__cap">
-              <span>МЕЖДУНАРОДНАЯ ПРАКТИКА · ССЫЛКИ ПО ЗАПРОСУ</span>
-              <b>ICAREUM.IO</b>
+        <div class="cases-layout">
+          <div class="dual-visuals">
+            <div class="photo-frame">
+              <img src="assets/pitch/canada-towers.jpg" alt="Высотные жилые здания в Канаде — 3D визуализация" />
+              <div class="photo-frame__cap">
+                <span>КАНАДА · ВЫСОТНЫЕ ЖИЛЫЕ ЗДАНИЯ</span>
+                <b>APARTMENTS</b>
+              </div>
+            </div>
+
+            <div class="photo-frame">
+              <img src="assets/pitch/masterplan-pro.jpg" alt="Цифровой мастер-план города в Патагонии" />
+              <div class="photo-frame__cap">
+                <span>АРГЕНТИНА · ПАТАГОНИЯ / THE ARK</span>
+                <b>DIGITAL TWIN</b>
+              </div>
             </div>
           </div>
 
           <div class="grid-4">
+            <div class="card card--accent">
+              <span class="card__num">Канада</span>
+              <h3>Высотные жилые здания</h3>
+              <p>Оцифрованные жилые здания частного собственника, владеющего квартирами в Канаде.</p>
+            </div>
+
             <div class="card card--bim">
               <span class="card__num">Аргентина</span>
               <h3>Патагония</h3>
               <p>Полная цифровая оцифровка города и рельефа.</p>
             </div>
 
-            <div class="card card--accent">
+            <div class="card">
               <span class="card__num">Аргентина</span>
               <h3>Проект The Ark</h3>
-              <p>Крупная архитектурно-цифровая разработка.</p>
-            </div>
-
-            <div class="card">
-              <span class="card__num">Канада</span>
-              <h3>Жилой городок</h3>
-              <p>Оцифровка фонда частного девелопера.</p>
+              <p>Крупная архитектурно-цифровая разработка команды icareum.io.</p>
             </div>
 
             <div class="card">
@@ -902,7 +1011,7 @@
 
     try {
       stageApi = createStage(stageCanvas);
-      stageApi.setProgress(0.42);
+      stageApi.setProgress(0);
     } catch (err) {
       console.warn("WebGL stage fallback:", err);
       document.body.classList.add("stage-hidden");
@@ -911,6 +1020,7 @@
     const stageSlider = document.getElementById("stageSlider");
     const scanPctLabel = document.getElementById("scanPctLabel");
     const layerBtns = document.querySelectorAll("[data-stage-layer]");
+    const stage3dTag = document.getElementById("stage3dTag");
 
     function updateStageFromSlider(val) {
       const p = Number(val) / 100;
@@ -952,13 +1062,13 @@
     const glossClose = document.getElementById("glossClose");
 
     const speakerNotes = [
-      "«Добрый день, коллеги! Меня зовут Дмитрий Искаков, я представляю BIMTWIN.KZ. Мы занимаемся профессиональным выпуском цифровых информационных моделей зданий в Autodesk Revit и IFC (открытом формате для экспертизы). Мы не лезем в ваши строительные процессы — наша задача сделать так, чтобы ваша модель вовремя прошла экспертизу, а стройка шла без переделок. (Двигайте ползунок 3D-разреза прямо на экране)».",
+      "«Добрый день, коллеги! Меня зовут Дмитрий Искаков, я представляю проект BIMTWIN.KZ. Мы занимаемся профессиональным выпуском цифровых информационных моделей зданий в Autodesk Revit и IFC (открытом формате для экспертизы). Мы не лезем в ваши строительные процессы — наша задача сделать так, чтобы ваша модель вовремя прошла экспертизу, а стройка шла без переделок. (Прямо с этого слайда можете потянуть бегунок 3D-разреза — башня наглядно переключится в каркас и инженерные сети)».",
       "«Напомню важный контекст для всех застройщиков: с 1 июля 2026 года действует Строительный кодекс № 253-VIII (статья 62 про ТИМСО — Технологию информационного моделирования строительных объектов). По Приказу Министра промышленности и строительства № 114 уже с 1 августа 2026 вступила первая волна: школы от 600 мест, аэропорты, мосты от 100 метров, тоннели и метро. Госэкспертиза проверяет такие проекты в формате IFC по стандарту СП РК 1.02-117-2018».",
       "«Но самое главное для бизнеса в этом зале — следующие этапы: 1 января 2028 года (Волна 2) обязательный ТИМСО накроет всё жилое и многофункциональное строительство от 6 этажей и все офисы/ТРЦ/общественные здания от 3 этажей — проекты под этот срок закладываются уже в 2027 году. Затем Указ Президента № 1311 «Digital Qazaqstan» к 2029 году задаёт 100% BIM в проектировании и цифровые двойники (модель в эксплуатации). А с 2030-го — почти все объекты страны».",
       "«Помимо закона, для застройщика это прямые деньги. На экране пример реального координированного узла: когда все трубы, вентиляция и балки увязаны в модели заранее — на стройке ноль переделок. Плюс точный подсчёт бетона, арматуры и оборудования прямо из 3D снимает 10–15% перерасхода смет».",
-      "«Как мы работаем: мы не строительная компания и не подменяем вашего главного инженера проекта. Мы — выделенный внешний BIM-цех. Принимаем плоские чертежи (DWG, PDF), собираем архитектуру, конструктив, инженерные сети (вентиляция, вода, электрика, котельные) и генплан. За счёт собственных библиотек узлов и автоматизации собираем объёмы заметно быстрее классических проектных групп».",
-      "«Откуда такая технологическая база? 8 лет назад я привозил в Астану нашего ведущего архитектора, мы встречались с местными проектировщиками. Рынок тогда ещё не был готов, поэтому команда ушла в международные проекты. На фото мой партнёр Данил Соловьёв (icareum.io) — архитектор в поколении: в 15 лет уже преподавал 3ds Max, а последние 17 лет преподаёт Autodesk Revit — учит самих проектировщиков. Сейчас работает из Аргентины, а договоры и управление в Казахстане — полностью на мне».",
-      "«Открытый международный масштаб нашей команды (не нарушая конфиденциальности коммерческих строек в СНГ): цифровая оцифровка города в Патагонии и проект The Ark в Аргентине, жилой городок девелопера в Канаде и часть территории острова Бали. Ссылки на открытые материалы можем направить вам в WhatsApp».",
+      "«Как мы работаем: мы не строительная компания и не подменяем вашего главного инженера проекта. Мы — выделенный внешний BIM-цех. Принимаем плоские чертежи (DWG, PDF), собираем архитектуру, конструктив, инженерные сети (вентиляция, вода, электрика, котельные) и генплан. Справа живой пример 3D-среза с инженерными трассами. За счёт собственных библиотек узлов и автоматизации собираем объёмы заметно быстрее классических групп».",
+      "«Откуда у нас этот опыт? Ещё 8 лет назад мы привозили эту технологию в Казахстан: целый год встречались с местными проектировщиками и дизайнерами, проводили конференции и предлагали 3D-визуализацию строительных объектов на ранней стадии — тогда это ещё было инновацией. Сейчас на фото мой партнёр Данил Соловьёв (icareum.io) — архитектор в поколении: в 15 лет уже преподавал 3ds Max, а последние 17 лет преподаёт Autodesk Revit — учит самих проектировщиков. Сейчас работает из Аргентины, а договоры и управление в Казахстане — полностью на мне».",
+      "«Открытый международный масштаб нашей команды (не нарушая конфиденциальности коммерческих строек в СНГ): в Канаде мы оцифровали высотные жилые здания частного собственника, который владеет квартирами; в Аргентине — полная оцифровка города в Патагонии и проект The Ark; на Бали — оцифровка части территории острова. Ссылки готовы прислать в WhatsApp».",
       "«Почему мы не показываем чужие ЖК из Казахстана? Потому что коммерческие стройки защищены жёстким NDA (соглашением о неразглашении) — так же завтра будут защищены ваши чертежи. И лучший способ убедиться в качестве без риска — наш пилотный формат: даёте один этаж или сложный узел, и через 48 часов без предоплаты получаете готовую модель Revit для проверки вашими инженерами».",
       "«На экране два QR-кода: наш сайт BIMTWIN.KZ (с типовым NDA) и мой прямой WhatsApp (+7 777 555 67 89). Буду рад обсудить ваши объекты сразу после сессии. Спасибо!»"
     ];
@@ -967,10 +1077,31 @@
       idx = Math.max(0, Math.min(total - 1, newIdx));
       slides.forEach((s, i) => s.classList.toggle("is-active", i === idx));
 
-      const onFirstSlide = idx === 0;
-      document.body.classList.toggle("stage-hidden", !onFirstSlide);
-      if (onFirstSlide && stageSlider) updateStageFromSlider(stageSlider.value);
-      else document.body.classList.remove("stage-dark");
+      document.body.classList.remove("stage-hidden", "stage-subtle", "stage-dark", "show-3d-tag");
+
+      if (idx === 0) {
+        // Slide 1: Default light 0% or user's slider
+        if (stageSlider) updateStageFromSlider(stageSlider.value);
+        document.body.classList.add("show-3d-tag");
+        stage3dTag.textContent = "Живая 3D-сцена · Потяните бегунок слева";
+      } else if (idx === 1 || idx === 2) {
+        // Slides 2, 3: Subtle light architectural backdrop
+        if (stageApi) stageApi.setProgress(0);
+        document.body.classList.add("stage-subtle");
+      } else if (idx === 4) {
+        // Slide 5: Live 3D BIM cutaway at 72% on the right
+        if (stageApi) stageApi.setProgress(0.72);
+        document.body.classList.add("stage-dark", "show-3d-tag");
+        stage3dTag.textContent = "3D-разрез BIM · Каркас + инженерные трассы";
+      } else if (idx === 5) {
+        // Slide 6: Light daylight 3D architectural building on the right next to Danil
+        if (stageApi) stageApi.setProgress(0);
+        document.body.classList.add("show-3d-tag");
+        stage3dTag.textContent = "3D-визуализация строительного объекта";
+      } else {
+        // Slides 4, 7, 8, 9: Clean dedicated visuals / QR
+        document.body.classList.add("stage-hidden");
+      }
 
       const num = String(idx + 1).padStart(2, "0");
       const tot = String(total).padStart(2, "0");
