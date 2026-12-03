@@ -240,6 +240,8 @@
     .btn:hover { border-color: var(--ink); background: var(--paper-2); }
     .btn--accent { background: var(--ink); border-color: var(--ink); color: var(--paper); }
     .btn--accent:hover { background: var(--accent); border-color: var(--accent); }
+    .btn--pdf { background: var(--accent); border-color: var(--accent); color: #ffffff; text-decoration: none; }
+    .btn--pdf:hover { background: #96482a; border-color: #96482a; }
     .btn--active { border-color: var(--bim); color: var(--bim); background: var(--bim-soft); }
 
     .counter {
@@ -602,24 +604,91 @@
       font-family: var(--font-mono); font-size: 11px; color: var(--muted);
     }
 
+    .print-3d { display: none; }
+
     @media print {
-      @page { size: landscape; margin: 0; }
+      @page { size: 1600px 900px; margin: 0; }
       html, body {
-        height: auto; overflow: visible;
-        background: #f2eee6 !important; color: #111214 !important;
-        -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
+        width: 1600px !important;
+        height: auto !important;
+        overflow: visible !important;
+        background: #f2eee6 !important;
+        color: #111214 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
-      .topbar, .progress, .drawer, #stage, .hero-veil, .stage-panel, .stage-3d-tag, .stage-frame-box { display: none !important; }
-      .deck { height: auto; margin-top: 0; overflow: visible; }
+      .topbar, .progress, .drawer, #stage, .bg-grid, .hero-veil, .stage-panel, .stage-3d-tag, .stage-frame-box {
+        display: none !important;
+      }
+      .deck {
+        position: relative !important;
+        width: 1600px !important;
+        height: auto !important;
+        margin: 0 !important;
+        overflow: visible !important;
+      }
       .slide {
-        position: relative !important; opacity: 1 !important; transform: none !important;
-        pointer-events: auto !important; page-break-after: always; break-after: page;
-        height: 100vh; min-height: 100vh; padding: 36px 52px; overflow: hidden;
+        position: relative !important;
+        width: 1600px !important;
+        height: 900px !important;
+        min-height: 900px !important;
+        max-height: 900px !important;
+        padding: 52px 84px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        opacity: 1 !important;
+        transform: none !important;
+        pointer-events: auto !important;
+        overflow: hidden !important;
+        background-color: #f2eee6 !important;
+        background-image:
+          linear-gradient(to right, rgba(17, 18, 20, 0.04) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(17, 18, 20, 0.04) 1px, transparent 1px) !important;
+        background-size: 56px 56px !important;
+        page-break-after: always !important;
+        break-after: page !important;
       }
-      .slide:last-child { page-break-after: auto; break-after: auto; }
+      .slide:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+      .slide__inner {
+        position: relative !important;
+        z-index: 2 !important;
+      }
+      .print-3d--right {
+        display: block !important;
+        position: absolute !important;
+        top: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        width: 54% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        object-position: right center !important;
+        z-index: 1 !important;
+        -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%) !important;
+        mask-image: linear-gradient(90deg, transparent 0%, #000 22%) !important;
+      }
+      .print-3d--box {
+        display: block !important;
+        position: absolute !important;
+        top: 52px !important;
+        right: 72px !important;
+        bottom: 52px !important;
+        left: 52% !important;
+        width: calc(48% - 72px) !important;
+        height: calc(100% - 104px) !important;
+        object-fit: cover !important;
+        object-position: center !important;
+        border-radius: 14px !important;
+        border: 1px solid rgba(17, 18, 20, 0.24) !important;
+        z-index: 1 !important;
+      }
     }
 
-    @media (max-width: 960px) {
+    @media screen and (max-width: 960px) {
       .grid-2, .grid-visual, .grid-3, .grid-4, .timeline, .cases-layout, .dual-visuals, .qr-grid, .gloss-grid {
         grid-template-columns: 1fr;
       }
@@ -656,7 +725,8 @@
       <button class="btn" id="btnNotes" type="button" title="Шпаргалка речи (N)">🎙️ Шпаргалка</button>
       <button class="btn" id="btnGloss" type="button" title="Расшифровка сокращений (G)">📖 Словарь</button>
       <button class="btn" id="btnFull" type="button" title="Полный экран (F)">⛶ Экран</button>
-      <button class="btn btn--accent" onclick="window.print()" type="button">🖨️ Распечатать / Сохранить в PDF</button>
+      <a class="btn btn--pdf" href="atameken.pdf" download="BIMTWIN_Atameken.pdf" title="Скачать готовые слайды 16:9 в PDF">📥 Скачать PDF (16:9)</a>
+      <button class="btn btn--accent" onclick="window.print()" type="button" title="Печать браузера">🖨️ Печать</button>
     </div>
   </header>
 
@@ -668,6 +738,7 @@
 
     <!-- SLIDE 01: LIGHT HERO + PROMINENT BIMTWIN.KZ BRAND + 0% DAYLIGHT 3D TOWER -->
     <section class="slide is-active" data-slide="1">
+      <img class="print-3d print-3d--right" src="assets/pitch/tower-day.jpg" alt="" aria-hidden="true" />
       <div class="slide__inner">
         <div style="max-width: 630px;">
           <div class="hero-brand">
@@ -814,6 +885,7 @@
 
     <!-- SLIDE 05: PRODUCTION WORKFLOW + ISOLATED RIGHT 3D BIM VIEWPORT (72%) -->
     <section class="slide" data-slide="5">
+      <img class="print-3d print-3d--box" src="assets/pitch/tower-bim-cut.jpg" alt="" aria-hidden="true" />
       <div class="slide__inner">
         <div class="split-left">
           <div class="eyebrow">05 / Формат сотрудничества</div>
@@ -838,6 +910,7 @@
 
     <!-- SLIDE 06: ONLY DANIL + EXACT HISTORY + LIVE 3D DAYLIGHT TOWER ON RIGHT -->
     <section class="slide" data-slide="6">
+      <img class="print-3d print-3d--right" src="assets/pitch/tower-day.jpg" alt="" aria-hidden="true" />
       <div class="slide__inner">
         <div style="max-width: 660px;">
           <div class="eyebrow">06 / Технологическое ядро</div>
@@ -1186,8 +1259,17 @@
       }
     }, { passive: true });
 
-    const urlSlide = Number(new URLSearchParams(location.search).get("slide"));
-    render(urlSlide >= 1 && urlSlide <= total ? urlSlide - 1 : 0);
+    const params = new URLSearchParams(location.search);
+    if (params.get("only3d") === "1") {
+      document.querySelectorAll(".topbar, .progress, .deck, .hero-veil, .stage-frame-box, .stage-3d-tag, .drawer").forEach((el) => {
+        el.style.display = "none";
+      });
+      const pVal = Number(params.get("p") || "0");
+      if (stageApi) stageApi.setProgress(pVal);
+    } else {
+      const urlSlide = Number(params.get("slide"));
+      render(urlSlide >= 1 && urlSlide <= total ? urlSlide - 1 : 0);
+    }
   </script>
 </body>
 </html>
